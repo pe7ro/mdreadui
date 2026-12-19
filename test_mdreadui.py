@@ -244,7 +244,9 @@ class ViewerTest(unittest.TestCase):
         self.assertIn("system", v.fonts)
         self.assertIn("mono", v.fonts)
         for key, (label, family) in v.fonts.items():
-            if key != "system":
+            # The desktop's own fonts can be fontconfig aliases such as "monospace", which hasFamily knows only
+            # when fontconfig's first choice for them is installed.
+            if key not in ("system", "mono"):
                 self.assertTrue(mdreadui.QFontDatabase.hasFamily(family), label)
         key = next(k for k in v.fonts if k != "system")
         v.font_actions[key].trigger()

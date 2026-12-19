@@ -39,6 +39,12 @@ Markdown characters kept; only tables are redrawn. Published on PyPI as `mdreadu
   font to `monospace`. On a Fedora KDE desktop they are Noto Sans and Noto Sans Mono.
 - No headless render shows subpixel colour fringes, offscreen or on Wayland into a `QImage` or
   `grab()`. A text-smoothing change can be checked only on screen.
+- The CI runners have few fonts (Ubuntu: DejaVu only), which changes layout timing and leaves
+  fontconfig aliases such as `monospace` unresolved for `QFontDatabase.hasFamily`. To run the
+  tests that way, point `FONTCONFIG_FILE` at a `fonts.conf` with a `<dir>` or two (such as the
+  Liberation fonts' folders), a `<cachedir>` in the scratch folder and `<include
+  ignore_missing="yes">/etc/fonts/conf.d</include>`. The first CI failures reproduced like this
+  and not with the desktop's fonts.
 
 ## CI
 
