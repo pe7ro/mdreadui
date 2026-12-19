@@ -272,6 +272,15 @@ class ViewerTest(unittest.TestCase):
         v.close_find()
         self.assertEqual(v.view.extraSelections(), [])
 
+    def test_app_icon(self):
+        icon = mdreadui.app_icon()
+        self.assertEqual({s.width() for s in icon.availableSizes()}, {16, 22, 24, 32, 48, 64, 128, 256})
+        for size in (16, 256):
+            image = icon.pixmap(size).toImage()
+            self.assertEqual(image.width(), size)
+            self.assertEqual(image.pixelColor(size // 2, size // 2).alpha(), 255, size)
+            self.assertEqual(image.pixelColor(0, 0).alpha(), 0, size)  # outside the rounded corner
+
     def test_missing_file(self):
         v = self.viewer(self.dir / "missing.md")
         self.assertIn("Cannot open", v.doc.toPlainText())

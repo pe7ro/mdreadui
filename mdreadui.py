@@ -14,10 +14,11 @@ import sys
 import time
 from pathlib import Path
 
-from PySide6.QtCore import QPoint, QSettings, Qt, QTimer, QUrl, Signal
+from PySide6.QtCore import QByteArray, QPoint, QSettings, Qt, QTimer, QUrl, Signal
 from PySide6.QtGui import (QAction, QActionGroup, QColor, QDesktopServices, QFont, QFontDatabase, QGuiApplication,
-                           QIcon, QKeySequence, QPalette, QShortcut, QTextBlockFormat, QTextCharFormat, QTextCursor,
-                           QTextDocument, QTextFrameFormat, QTextTableFormat)
+                           QIcon, QImage, QKeySequence, QPainter, QPalette, QPixmap, QShortcut, QTextBlockFormat,
+                           QTextCharFormat, QTextCursor, QTextDocument, QTextFrameFormat, QTextTableFormat)
+from PySide6.QtSvg import QSvgRenderer
 from PySide6.QtWidgets import (QApplication, QFileDialog, QFrame, QHBoxLayout, QLabel, QLineEdit, QMainWindow, QMenu,
                                QTextBrowser, QTextEdit, QToolButton, QVBoxLayout, QWidget)
 
@@ -768,10 +769,63 @@ class Viewer(QMainWindow):
                 vbar.setValue(vbar.value() + rect.top() - height // 3)
 
 
+# The app's icon: a page with the Markdown mark over a table, beside a bold B, in the colours of the Sepia style:
+# dark brown lines, rust and blue on paper. Below 32 pixels the small one, without the B and the table, which would
+# only blur.
+ICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+<rect x="12" y="12" width="232" height="232" rx="46" fill="#f4ecd8" stroke="#3d3326" stroke-width="8"/>
+<g stroke="#3d3326" stroke-width="6" stroke-linejoin="round">
+<rect x="42" y="128" width="172" height="80" rx="5" fill="#fffaf0"/>
+<rect x="42" y="128" width="172" height="20" fill="#c8552d"/>
+<rect x="128" y="148" width="43" height="30" fill="#2b6390"/>
+<rect x="85" y="178" width="43" height="30" fill="#2b6390"/>
+<path d="M85,128 V208 M128,128 V208 M171,128 V208 M42,178 H214" fill="none"/>
+<rect x="42" y="128" width="172" height="80" rx="5" fill="none" stroke-width="7"/>
+</g>
+<g fill="#fffaf0"><circle cx="139.5" cy="163" r="3.5"/><circle cx="149.5" cy="163" r="3.5"/>
+<circle cx="159.5" cy="163" r="3.5"/></g>
+<path d="M54,96 V44 H72 A12.5,12.5 0 0 1 72,69 H54 M72,69 H74 A13.5,13.5 0 0 1 74,96 H54" fill="none"
+ stroke="#3d3326" stroke-width="12" stroke-linejoin="round"/>
+<path d="M44,113 C60,109 80,107 100,108" fill="none" stroke="#c8552d" stroke-width="6" stroke-linecap="round"/>
+<path d="M102,35 H166 L190,59 V136 H102 Z" fill="#fffaf0" stroke="#3d3326" stroke-width="7" stroke-linejoin="round"/>
+<path d="M166,35 V59 H190" fill="#ebe1c8" stroke="#3d3326" stroke-width="6" stroke-linejoin="round"/>
+<path d="M116,60 H150 M116,76 H174 M116,92 H174 M116,108 H146" stroke="#3d3326" stroke-width="6"
+ stroke-linecap="round"/>
+<rect x="152" y="86" width="62" height="42" rx="10" fill="#c8552d"/>
+<path d="M164,117 V97 L174,109 L184,97 V117 M200,97 V116 M193,109 L200,117 L207,109" fill="none" stroke="#fffaf0"
+ stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>"""
+ICON_SVG_SMALL = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+<rect x="1.25" y="1.25" width="21.5" height="21.5" rx="5" fill="#f4ecd8" stroke="#3d3326" stroke-width="1.5"/>
+<path d="M4.75,3.75 H12.5 L16.25,7.5 V18.25 H4.75 Z" fill="#fffaf0" stroke="#3d3326" stroke-width="1.5"
+ stroke-linejoin="round"/>
+<path d="M7,8.5 H11 M7,11.5 H12" stroke="#3d3326" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="9.5" y="12.5" width="12" height="8" rx="2" fill="#c8552d"/>
+<path d="M11.5,18.5 V14.5 L13.25,16.5 L15,14.5 V18.5 M18.5,14.5 V18.25 M17,17 L18.5,18.5 L20,17" fill="none"
+ stroke="#fffaf0" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>"""
+
+
+def app_icon():
+    icon = QIcon()
+    for svg, sizes in ((ICON_SVG_SMALL, (16, 22, 24)), (ICON_SVG, (32, 48, 64, 128, 256))):
+        renderer = QSvgRenderer(QByteArray(svg.encode()))
+        for size in sizes:
+            image = QImage(size, size, QImage.Format.Format_ARGB32_Premultiplied)
+            image.fill(Qt.GlobalColor.transparent)
+            painter = QPainter(image)
+            painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+            renderer.render(painter)
+            painter.end()
+            icon.addPixmap(QPixmap.fromImage(image))
+    return icon
+
+
 def main():
     app = QApplication(sys.argv)
     app.setApplicationName("mdreadui")
     app.setDesktopFileName("mdreadui")
+    app.setWindowIcon(app_icon())
     windows = [Viewer(path) for path in sys.argv[1:] or [None]]
     for window in windows:
         window.show()

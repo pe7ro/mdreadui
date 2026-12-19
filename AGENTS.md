@@ -8,6 +8,11 @@ A Markdown viewer in one file, `mdreadui.py`, built on PySide6. It shows the sou
 Markdown characters kept; only tables are redrawn. Published on PyPI as `mdreadui`; the command
 `mdreadui` calls `mdreadui:main` (`pyproject.toml`).
 
+- The icon is SVG in `mdreadui.py`, so the file stays standalone: `ICON_SVG` for 32 px and up,
+  `ICON_SVG_SMALL` (no B, no table) for 16 to 24 px; `app_icon()` renders both with `QSvgRenderer`
+  (QtSvg is part of PySide6-Essentials), which knows SVG Tiny 1.2 only: no filters, no CSS.
+  Palette, the Sepia style's: dark brown `#3d3326`, rust `#c8552d` and blue `#2b6390` on paper
+  `#f4ecd8`. Look at a change by saving `app_icon().pixmap(size)` at 16 to 256 px.
 - `README.md` is for users: install, features, keys, settings, limits. `sample.md` uses every
   styled feature. `test_mdreadui.py` holds the offscreen tests.
 - It needs only PySide6 6.5 or newer (`QStyleHints.colorScheme` is 6.5). On Fedora the system
