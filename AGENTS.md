@@ -82,3 +82,8 @@ dependency in `pyproject.toml`, and `README.md` together. PySide6 6.11 and later
 - Commit only when asked. Don't push, tag, rewrite history or upload to PyPI without the
   maintainer.
 - The version is in `pyproject.toml`.
+- A release: set the version, commit, push, and wait for green CI; then tag `vX.Y.Z` with the
+  same version (an annotated tag) and push the tag. `.github/workflows/release.yml` runs the
+  tests again, checks the tag against the version, builds, uploads to PyPI by trusted publishing
+  (GitHub environment `pypi`, no token) and creates the GitHub release with the same files. PyPI
+  never takes the same version twice, not even after a delete.

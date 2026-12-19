@@ -5,6 +5,8 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  # From release.yml: a release is published only after the tests pass.
+  workflow_call:
   # Weekly, to catch a new PySide6 or Python release that breaks something.
   schedule:
     - cron: "17 5 * * 1"
