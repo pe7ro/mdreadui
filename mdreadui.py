@@ -642,6 +642,9 @@ class Viewer(QMainWindow):
     # Rendering, style and zoom
 
     def top_position(self):
+        # Qt lays a new document out in steps on a timer, and a hit test past the part laid out so far gives the
+        # document's end. size() finishes the layout.
+        self.view.document().size()
         return self.view.cursorForPosition(QPoint(0, 0)).position()
 
     def render(self, keep=None):

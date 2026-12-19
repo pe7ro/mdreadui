@@ -60,6 +60,10 @@ dependency in `pyproject.toml`, and `README.md` together. PySide6 6.11 and later
 
 - Qt inserts a table or a frame after the cursor's block and adds an empty block after it;
   `Renderer.reuse` fills that block instead of adding another.
+- Qt lays a `QTextEdit`'s document out lazily: 1000 characters at once, the rest in steps on a
+  10 ms timer, and a hit test (`cursorForPosition`) past the part laid out gives the document's
+  end. `Viewer.top_position` finishes the layout first; without that, quick zoom steps jumped to
+  the end of the file.
 
 ## Git and releases
 
