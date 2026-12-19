@@ -769,9 +769,8 @@ class Viewer(QMainWindow):
                 vbar.setValue(vbar.value() + rect.top() - height // 3)
 
 
-# The app's icon: a page with the Markdown mark over a table, beside a bold B, in the colours of the Sepia style:
-# dark brown lines, rust and blue on paper. Below 32 pixels the small one, without the B and the table, which would
-# only blur.
+# The app's icon, in the Sepia style's colours. Below 32 pixels the small one, without the B and the table, which
+# would only blur. Qt draws SVG Tiny 1.2 only: no CSS, no filters.
 ICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
 <rect x="12" y="12" width="232" height="232" rx="46" fill="#f4ecd8" stroke="#3d3326" stroke-width="8"/>
 <g stroke="#3d3326" stroke-width="6" stroke-linejoin="round">

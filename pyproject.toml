@@ -36,6 +36,7 @@ dependencies = [
 "Homepage" = "https://github.com/pe7ro/mdreadui"
 "Bug Reports" = "https://github.com/pe7ro/mdreadui/issues"
 "Source" = "https://github.com/pe7ro/mdreadui"
+"Changelog" = "https://github.com/pe7ro/mdreadui/blob/main/CHANGELOG.md"
 
 [project.gui-scripts]
 mdreadui = "mdreadui:main"
