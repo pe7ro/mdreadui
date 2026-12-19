@@ -1,0 +1,43 @@
+[build-system]
+# 77: the license as an SPDX expression (PEP 639)
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mdreadui"
+version = "1.0.0"
+description = "A Markdown viewer that keeps the Markdown characters and styles them"
+keywords = ["markdown", "viewer", "reader", "qt", "pyside6"]
+authors = [
+    { name = "pe7ro", email = "44572319+pe7ro@users.noreply.github.com" }
+]
+readme = "README.md"
+requires-python = ">=3.9"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: X11 Applications :: Qt",
+    "Intended Audience :: End Users/Desktop",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Text Processing :: Markup :: Markdown",
+]
+
+dependencies = [
+    # 6.5: QStyleHints.colorScheme
+    "PySide6-Essentials>=6.5",
+]
+
+[project.urls]
+"Homepage" = "https://github.com/pe7ro/mdreadui"
+"Bug Reports" = "https://github.com/pe7ro/mdreadui/issues"
+"Source" = "https://github.com/pe7ro/mdreadui"
+
+[project.gui-scripts]
+mdreadui = "mdreadui:main"
+
+[tool.setuptools]
+py-modules = ["mdreadui"]
